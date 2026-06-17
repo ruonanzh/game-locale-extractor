@@ -1,0 +1,12 @@
+game_id = "demon_bluff"
+game_root = "e:/SteamLibrary/steamapps/common/Demon Bluff Demo"
+bundles_dir = "Demon Bluff_Data/StreamingAssets/aa/StandaloneWindows64"
+shared_bundle = "localization-assets-shared_assets_all.bundle"
+# Optional: auto-detected from the bundle header when omitted.
+unity_version = "2022.3.10f1"
+# Optional: keep only collections whose name contains one of these (empty = all).
+include_collections = []
+
+[locale_bundles]
+en = "localization-string-tables-english(en)_assets_all.bundle"
+zh = "localization-string-tables-chinese(simplified)(zh)_assets_all.bundle"

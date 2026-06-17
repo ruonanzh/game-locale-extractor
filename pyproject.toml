@@ -1,0 +1,23 @@
+[project]
+name = "game-locale-extractor"
+version = "0.1.0"
+description = "Extract Unity Localization string tables (incl. IL2CPP games) into Key/lang mapping JSON for game-agent knowledge bases."
+authors = [{ name = "agent-live" }]
+requires-python = ">=3.10"
+dependencies = [
+    "UnityPy>=1.25.0",
+    "TypeTreeGeneratorAPI>=0.0.9",
+]
+
+[project.scripts]
+locale-extractor = "locale_extractor.cli:main"
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
+[tool.pdm]
+distribution = true
+
+[tool.pdm.scripts]
+extract = "python -m locale_extractor.cli"
