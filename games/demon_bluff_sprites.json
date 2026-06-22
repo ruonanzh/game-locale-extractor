@@ -1,0 +1,86 @@
+{
+  "icon:81": {
+    "en": "activatable-character icon",
+    "zh": "可发动能力的人物图标"
+  },
+  "icon:38": {
+    "en": "green mark icon",
+    "zh": "绿色标记图标"
+  },
+  "icon:39": {
+    "en": "yellow mark icon",
+    "zh": "黄色标记图标"
+  },
+  "icon:40": {
+    "en": "red mark icon",
+    "zh": "红色标记图标"
+  },
+  "icon:3": {
+    "en": "Undo",
+    "zh": "撤销"
+  },
+  "icon:65": {
+    "en": "mark icon (slot 1)",
+    "zh": "标记图标(槽位1)"
+  },
+  "icon:76": {
+    "en": "mark icon (slot 2)",
+    "zh": "标记图标(槽位2)"
+  },
+  "icon:78": {
+    "en": "mark icon (slot 3)",
+    "zh": "标记图标(槽位3)"
+  },
+  "icon:77": {
+    "en": "mark icon (slot 5)",
+    "zh": "标记图标(槽位5)"
+  },
+  "icon:115": {
+    "en": "Draw Mode toggle",
+    "zh": "绘画模式开关"
+  },
+  "icon:52": {
+    "en": "Action Order nav (left)",
+    "zh": "行动顺序导航(左)"
+  },
+  "icon:53": {
+    "en": "Action Order nav (right)",
+    "zh": "行动顺序导航(右)"
+  },
+  "icon:54": {
+    "en": "Action Order nav (up)",
+    "zh": "行动顺序导航(上)"
+  },
+  "icon:55": {
+    "en": "Action Order nav (down)",
+    "zh": "行动顺序导航(下)"
+  },
+  "key:space": {
+    "en": "Space key",
+    "zh": "Space键"
+  },
+  "key:tab": {
+    "en": "Tab key",
+    "zh": "Tab键"
+  },
+  "key:1": {
+    "en": "number key 1",
+    "zh": "数字键1"
+  },
+  "key:2": {
+    "en": "number key 2",
+    "zh": "数字键2"
+  },
+  "key:3": {
+    "en": "number key 3",
+    "zh": "数字键3"
+  },
+  "key:4": {
+    "en": "Remove marks key",
+    "zh": "移除标记键"
+  },
+  "key:5": {
+    "en": "number key 5",
+    "zh": "数字键5"
+  }
+}

@@ -7,6 +7,11 @@ unity_version = "2022.3.10f1"
 # Optional: keep only collections whose name contains one of these (empty = all).
 include_collections = []
 
+# Character Names zh is embedded in main assets (Addressables zh table is empty in Demo).
+embedded_assets = "Demon Bluff_Data/sharedassets0.assets"
+embedded_locale = "zh-CN"
+embedded_lookback_bytes = 4000
+
 [locale_bundles]
 en = "localization-string-tables-english(en)_assets_all.bundle"
 zh = "localization-string-tables-chinese(simplified)(zh)_assets_all.bundle"

@@ -14,6 +14,7 @@ import sys
 import tomllib
 from pathlib import Path
 
+from locale_extractor.sprite_labels import resolve_sprite_labels
 from locale_extractor.unity_loc import ExtractConfig, extract
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -42,6 +43,10 @@ def _load_config(path: Path, args: argparse.Namespace) -> tuple[str, ExtractConf
     if not isinstance(locale_bundles, dict) or not locale_bundles:
         raise SystemExit(f"error: {path} must define a non-empty [locale_bundles]")
 
+    sprite_labels = resolve_sprite_labels(game_id, _GAMES_DIR)
+    if args.no_sprite_labels:
+        sprite_labels = {}
+
     config = ExtractConfig(
         game_root=game_root,
         bundles_dir=bundles_dir,
@@ -49,6 +54,12 @@ def _load_config(path: Path, args: argparse.Namespace) -> tuple[str, ExtractConf
         locale_bundles={str(k): str(v) for k, v in locale_bundles.items()},
         unity_version=data.get("unity_version"),
         include_collections=list(data.get("include_collections") or []),
+        clean_text=not args.raw_text and bool(data.get("clean_text", True)),
+        enrich_sprites=not args.no_sprite_labels and bool(data.get("enrich_sprites", True)),
+        sprite_labels=sprite_labels,
+        embedded_assets=data.get("embedded_assets"),
+        embedded_locale=str(data.get("embedded_locale") or "zh-CN"),
+        embedded_lookback_bytes=int(data.get("embedded_lookback_bytes") or 4000),
     )
     return game_id, config
 
@@ -63,6 +74,16 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--game-root", help="Override game_root from the config")
     parser.add_argument("--out", help="Output JSON path (default out/<game>_localization.json)")
     parser.add_argument(
+        "--raw-text",
+        action="store_true",
+        help="Keep Unity markup and newlines in output (skip text cleaning).",
+    )
+    parser.add_argument(
+        "--no-sprite-labels",
+        action="store_true",
+        help="Keep [icon:…]/[key:…] placeholders instead of readable sprite labels.",
+    )
+    parser.add_argument(
         "--indent", type=int, default=2, help="JSON indent (default 2)"
     )
     return parser
@@ -76,6 +97,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"[locale-extractor] game={game_id} root={config.game_root}")
     print(f"[locale-extractor] bundles_dir={config.bundles_dir}")
     print(f"[locale-extractor] locales={list(config.locale_bundles)}")
+    if config.enrich_sprites and config.sprite_labels:
+        print(f"[locale-extractor] sprite labels={len(config.sprite_labels)}")
 
     entries = extract(config)
 

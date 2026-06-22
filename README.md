@@ -22,6 +22,11 @@ each locale's `Id -> text`. For IL2CPP games, UnityPy reconstructs the
 MonoBehaviour typetrees from `GameAssembly.dll` + `global-metadata.dat` via
 `TypeTreeGenerator.load_local_game(game_root)` -- no manual Il2CppDumper step.
 
+Some builds (including Demon Bluff Demo) ship **Character Names** Chinese text
+only inside a main `.assets` file (`sharedassets0.assets`), not in the
+Addressables zh StringTable bundle. When `embedded_assets` is set in the game
+config, those rows are merged into the JSON after the bundle pass.
+
 ## Install
 
 ```bash
@@ -59,6 +64,12 @@ A JSON array of one row per `(collection, key)`:
 
 `key` / `en` align with English-only wikis; `zh` is the Chinese help-library text.
 
+Localized strings are **cleaned by default**: formatting markup (`<b>`, `<color=...>`,
+`<=...>`) and newlines are stripped. Sprite tags become readable labels via
+`games/<game_id>_sprites.json` (e.g. `<sprite=81>` → `可发动能力的人物图标` in
+`zh`, `<sprite name="space">` → `Space键`). Use `--raw-text` to skip cleaning,
+`--no-sprite-labels` to keep `[icon:…]` / `[key:…]` placeholders.
+
 ## Adding a new game
 
 1. Find the game's Addressables bundle dir (e.g.
@@ -66,4 +77,5 @@ A JSON array of one row per `(collection, key)`:
 2. Identify `localization-assets-shared_*.bundle` and the per-locale
    `localization-string-tables-*_*.bundle` files.
 3. Copy `games/demon_bluff.toml` to `games/<id>.toml` and edit paths/locales.
-4. Run `pdm run extract --game <id>`.
+4. Optionally add `games/<id>_sprites.json` for sprite/key readable labels.
+5. Run `pdm run extract --game <id>`.
