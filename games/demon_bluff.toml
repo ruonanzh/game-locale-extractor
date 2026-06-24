@@ -1,5 +1,8 @@
 game_id = "demon_bluff"
-game_root = "e:/SteamLibrary/steamapps/common/Demon Bluff Demo"
+# Path to the installed game. Machine-specific: set this to your install path or
+# override it on the CLI with `--game-root "<path>/Demon Bluff Demo"`.
+# Example (Steam on Windows): "C:/SteamLibrary/steamapps/common/Demon Bluff Demo"
+game_root = ""
 bundles_dir = "Demon Bluff_Data/StreamingAssets/aa/StandaloneWindows64"
 shared_bundle = "localization-assets-shared_assets_all.bundle"
 # Optional: auto-detected from the bundle header when omitted.

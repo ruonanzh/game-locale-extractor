@@ -2,8 +2,8 @@
 
 Usage:
     locale-extractor --game demon_bluff
-    locale-extractor --config games/demon_bluff.toml --out out/demon_bluff.json
-    locale-extractor --game demon_bluff --game-root "E:/path/to/Game"
+    locale-extractor --config games/demon_bluff.toml --out out/demon_bluff_localization.json
+    locale-extractor --game demon_bluff --game-root "C:/path/to/Game"
 """
 
 from __future__ import annotations
@@ -36,7 +36,12 @@ def _load_config(path: Path, args: argparse.Namespace) -> tuple[str, ExtractConf
     data = tomllib.loads(path.read_text(encoding="utf-8"))
 
     game_id = str(data.get("game_id") or path.stem)
-    game_root = Path(args.game_root or data["game_root"]).resolve()
+    game_root_value = args.game_root or data.get("game_root")
+    if not game_root_value:
+        raise SystemExit(
+            f"error: game_root is not set. Pass --game-root <path> or set game_root in {path}"
+        )
+    game_root = Path(game_root_value).resolve()
     bundles_dir = game_root / str(data["bundles_dir"])
 
     locale_bundles = data.get("locale_bundles") or {}
